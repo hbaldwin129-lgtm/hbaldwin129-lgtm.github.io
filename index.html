@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter Baldwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain personal homepage, the kind a student writes by hand
+   IDEA a one-page resume you can scroll
+   PICTURE his own CAD work, unretouched
+   COLOUR white, black, default-ish link blue
+   TYPE Source Serif 4 throughout
+   LAYOUT one narrow column; image grid 3 across, 2 on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1a1a1a,#e6e6e6);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--link:light-dark(#1a4fb3,#8fb3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--link)}
+h1{font-size:34px;font-weight:600;margin:0;line-height:1.1}
+h2{font-size:22px;font-weight:600;margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;font-weight:600;margin:0}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;margin-top:18px}
+.job .d{color:var(--mute);white-space:nowrap;font-size:15px}
+.job ul{grid-column:1/-1;margin:4px 0 0;padding-left:20px}
+.job li{margin-bottom:2px}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
+dt{color:var(--mute)}dd{margin:0}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin-top:8px}
+.work figure{margin:0}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line);background:#fff}
+.work img.dwg{object-fit:contain}
+.work figcaption{font-size:15px;margin-top:6px;line-height:1.4}
+.work figcaption span{display:block;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{text-align:left;padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+footer{margin-top:56px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){main{padding-top:28px}.work{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hunter Baldwin</h1>
+<p class="mute" style="margin-top:6px">Mechanical engineering student at BYU</p>
+<nav><a href="#contact">Contact</a><a href="#resume">Resume</a><a href="#portfolio">Portfolio</a><a href="#transcript">Transcript</a></nav>
+
+<h2 id="contact">Contact</h2>
+<dl>
+  <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hunter-bbaldwin">linkedin.com/in/hunter-bbaldwin</a></dd>
+</dl>
+
+<h2 id="resume">Resume</h2>
+
+<h3>Education</h3>
+<div class="job" style="margin-top:6px">
+  <div>Brigham Young University, B.S. Mechanical Engineering</div>
+  <div class="d">Expected Dec 2028</div>
+  <ul><li>GPA 3.63</li></ul>
+</div>
+
+<h3 style="margin-top:28px">Experience</h3>
+<div class="job">
+  <div><b>Research Lead &amp; Technical Project Manager</b>, BYU IdeaLabs</div>
+  <div class="d">Jan – Apr 2026</div>
+  <ul>
+    <li>Designed and 3D printed a threaded housing for a robotic bee, iterating thread size, clearance and mating dimensions until the fit was right</li>
+    <li>Built the mold for a silicone cover and checked integration with the team's Arduino code</li>
+  </ul>
+</div>
+<div class="job">
+  <div><b>Glacier Guide &amp; Logistics Coordinator</b>, TEMSCO Helicopters, Juneau AK</div>
+  <div class="d">Apr – Aug 2026</div>
+  <ul>
+    <li>Led groups of 20+ on glacier tours: terrain assessment, crampon setup, safety around active rotors</li>
+    <li>Handled passenger manifests, weight and balance, and schedule changes when weather moved in</li>
+  </ul>
+</div>
+<div class="job">
+  <div><b>Physics Teaching Assistant</b>, BYU Dept. of Physics</div>
+  <div class="d">Sep 2025 – Apr 2026</div>
+  <ul><li>Ran mechanics labs: sensor calibration, error analysis, lab safety</li></ul>
+</div>
+<div class="job">
+  <div><b>Full-Time Volunteer</b>, The Church of Jesus Christ of Latter-day Saints, Argentina</div>
+  <div class="d">Jul 2023 – Jul 2025</div>
+  <ul><li>Mentored groups of 10–20 volunteers and coordinated outreach in Spanish</li></ul>
+</div>
+
+<h3 style="margin-top:28px">Projects</h3>
+<div class="job">
+  <div><b>Branch Ties</b>, co-founder &amp; CEO</div>
+  <div class="d">Ongoing</div>
+  <ul><li>Startup developing an improved zip tie design</li></ul>
+</div>
+<div class="job">
+  <div><b>Wasatch avalanche slope map</b></div>
+  <div class="d">Spring 2026</div>
+  <ul><li>Turned USGS LiDAR elevation data into a 3D terrain map in Python/NumPy, highlighting 30–45° slopes for backcountry route planning</li></ul>
+</div>
+<div class="job">
+  <div><b>Helicopter seating optimizer</b></div>
+  <div class="d">May 2026</div>
+  <ul><li>Streamlit app that checks all 720 seatings of six passengers against CG and weight limits and exports a PDF manifest</li></ul>
+</div>
+
+<h3 style="margin-top:28px">Skills</h3>
+<dl style="margin-top:6px">
+  <dt>CAD</dt><dd>SolidWorks: parts, assemblies, drawings, top-down and master modeling, surfacing</dd>
+  <dt>Fabrication</dt><dd>FDM 3D printing, mold making, Arduino integration</dd>
+  <dt>Programming</dt><dd>Python (NumPy, Pandas, OpenCV, Streamlit), Git, Linux, Excel</dd>
+  <dt>Languages</dt><dd>English, Spanish (professional)</dd>
+</dl>
+
+<h2 id="portfolio">Portfolio</h2>
+<p class="mute">All modeled by me in SolidWorks. Click a picture for the full size.</p>
+<div class="work" id="work"></div>
+
+<h2 id="transcript">Transcript</h2>
+<table>
+  <tr><th>School</th><td>Brigham Young University, Provo UT</td></tr>
+  <tr><th>Program</th><td>B.S. Mechanical Engineering</td></tr>
+  <tr><th>Cumulative GPA</th><td>3.63 / 4.00</td></tr>
+  <tr><th>Expected graduation</th><td>December 2028</td></tr>
+</table>
+<p class="mute" style="margin-top:12px">Unofficial transcript available on request.</p>
+
+<footer>Hunter Baldwin · 2026</footer>
+</main>
+
+<script>
+{
+const W=[
+ ['bee_housing.jpg','Robotic bee housing','BYU IdeaLabs research'],
+ ['bee_mating.jpg','Housing on its mating part','Thread fit, printed and tested'],
+ ['hw9_helix_assembly.jpg','Spring plunger','Driven by 16 global equations'],
+ ['hw10_housing_drawing.jpg','Spring housing drawing','Section view, thread callouts',1,'pdf/hw10_housing_drawing.pdf'],
+ ['hw10_housing_cap_drawing.jpg','Housing cap drawing','Toleranced bore, 9/16-18 UNF',1,'pdf/hw10_housing_cap_drawing.pdf'],
+ ['hw6_part3_drawing.jpg','Bar with cross hole','Section and detail views',1,'pdf/hw6_part3_drawing.pdf'],
+ ['hw8_flashlight_1.jpg','Flashlight enclosure','Built around an imported IGES board'],
+ ['project2_mouse.jpg','Wireless mouse','Five parts from one master model'],
+ ['hw6_fan_assembly.jpg','Fan assembly','Modeled from supplied drawings'],
+ ['kestrel.jpg','Kestrel 18 glider','From my hand sketches'],
+ ['hw7_truck_hood.jpg','Truck hood','Surface model'],
+ ['hw3_wineglass.jpg','Wine glass','Thin-wall revolve']
+];
+document.getElementById('work').innerHTML=W.map(([f,t,d,dw,pdf])=>
+ `<figure><a href="${pdf||'img/'+f}"><img ${dw?'class="dwg" ':''}src="img/${f}" alt="${t}" loading="lazy"></a><figcaption>${t}<span>${d}${pdf?' · <a href="'+pdf+'">PDF</a>':''}</span></figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>
