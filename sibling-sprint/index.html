@@ -72,7 +72,6 @@ button:focus-visible,.kid:focus-visible{outline:3px solid var(--accent);outline-
   </div>
   <div class="corner">
    <div class="kids" id="kids" role="group" aria-label="Choose runner"></div>
-   <div class="who px" id="who">Caleb</div>
    <select id="loc" aria-label="Location"></select>
    <button class="mute" id="bMute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
   </div>
@@ -155,9 +154,9 @@ pose:['SStTTTTTTTTtSS',
       '.PP.........PP',
       'KK..........KK']};
 const KIDS=[
- {id:'a',def:'Caleb',blurb:'Spiky hair, blue tee, red kicks',pal:{T:'#2f7df6',t:'#1f5cc4',U:'#ffffff',P:'#2b3a67',K:'#e53935'}},
- {id:'b',def:'Bennett',blurb:'Shaggy hair, orange tee, green kicks',pal:{T:'#ff8a1f',t:'#d96a08',U:'#ffe14d',P:'#7a5a3a',K:'#19b36b'}},
- {id:'c',def:'Georgia',blurb:'Ponytail, yellow bow, pink tee',pal:{T:'#ff4f9a',t:'#d6307a',U:'#ffffff',P:'#6a3fd0',K:'#ffffff',R:'#ffd23f'}}];
+ {id:'a',def:'Runner 1',blurb:'Spiky hair, blue tee, red kicks',pal:{T:'#2f7df6',t:'#1f5cc4',U:'#ffffff',P:'#2b3a67',K:'#e53935'}},
+ {id:'b',def:'Runner 2',blurb:'Shaggy hair, orange tee, green kicks',pal:{T:'#ff8a1f',t:'#d96a08',U:'#ffe14d',P:'#7a5a3a',K:'#19b36b'}},
+ {id:'c',def:'Runner 3',blurb:'Ponytail, yellow bow, pink tee',pal:{T:'#ff4f9a',t:'#d6307a',U:'#ffffff',P:'#6a3fd0',K:'#ffffff',R:'#ffd23f'}}];
 
 const compose=(head,body)=>{const w=Math.max(12,body[0].length),h=9+body.length,g=[];
  for(let y=0;y<h;y++){g.push(Array(w).fill('.'))}
@@ -350,7 +349,7 @@ const kidsEl=$('kids');
 kidsEl.innerHTML=KIDS.map(k=>`<button type="button" class="kid" data-id="${k.id}" title="${k.def}" aria-label="Play as ${k.def}"><canvas width="22" height="22"></canvas></button>`).join('');
 const cards=[...kidsEl.children];
 cards.forEach(c=>c.addEventListener('click',e=>{pick(c.dataset.id);if(e.detail)c.blur()}));
-const pick=id=>{S.sel=id;store.set('sel',id);cards.forEach(c=>{const on=c.dataset.id===id;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on)});$('who').textContent=nameOf(id);if(mode==='over'){mode='ready';$('msg').hidden=true}};
+const pick=id=>{S.sel=id;store.set('sel',id);cards.forEach(c=>{const on=c.dataset.id===id;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on)});if(mode==='over'){mode='ready';$('msg').hidden=true}};
 const drawPortraits=()=>{cards.forEach(c=>{const id=c.dataset.id,x=c.querySelector('canvas').getContext('2d'),sel=id===S.sel;x.clearRect(0,0,22,22);
  if(sel){const f=SPR[id].dance[Math.floor(performance.now()/110)%4];x.drawImage(f,Math.floor((22-f.width)/2),22-f.height)}
  else{const f=SPR[id].run[1];x.drawImage(f,Math.floor((22-f.width)/2),22-f.height)}})};
@@ -380,7 +379,7 @@ const update=dt=>{t+=dt;
   const ob={x:o.x+1,y:o.y+1,w:o.w-2,h:o.h-2};
   if(hit(kb,ob)){mode='over';crashT=0;shake=6;hitWhat=T.name;sfx.crash();setDown(false);
    if(score>S.best){S.best=Math.floor(score);store.set('best',S.best)}
-   const d=$('msgTxt');d.textContent='BONK!';const sm=document.createElement('small');sm.textContent=`${nameOf(S.sel)} hit ${hitWhat}`;d.append(sm);$('msg').hidden=false;break}
+   const d=$('msgTxt');d.textContent='BONK!';const sm=document.createElement('small');sm.textContent=`You hit ${hitWhat}`;d.append(sm);$('msg').hidden=false;break}
   if(T.air&&o.lift<20&&!o.passed&&o.x+o.w<KX+2){o.passed=true;if(kid.ground&&kid.down){streak++;score+=25;if(streak>=3){startRCP();break}sfx.fresh();popup(`FRESH! ${streak}/3`,KX,GY-34)}else streak=0}}
  obs=obs.filter(o=>o.x>-30)};
 
