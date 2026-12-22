@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sibling Sprint</title>
-<meta name="claude:search" content="A full-screen pixel-art endless runner game where you pick one of three brown-haired kids and run past an old red-brick elementary school, an ice cream shop with mountains behind it, or a giant sand dune covered in tiny climbers. Jump over DJ boards, soccer balls and piles of pointy toy bricks, and hold the down key to breakdance under flying pigeons and frisbees. Similar to the offline browser dinosaur runner.">
+<meta name="claude:search" content="A full-screen pixel-art endless runner game where you pick one of three brown-haired kids and run past an old red-brick elementary school, an ice cream shop with mountains behind it, or a giant sand dune covered in tiny climbers. Jump over DJ boards, soccer balls, brooms, mop buckets, dirty dishes and piles of pointy toy bricks, and hold the down key to breakdance under flying pigeons and frisbees. Similar to the offline browser dinosaur runner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -304,6 +304,15 @@ const pile=(x,y)=>{brick(x,y+6,4,'#e53935','#a91f1f');brick(x+4,y+6,4,'#3d8bff',
  brick(x+2,y+4,4,'#ffd23f','#c9a000');brick(x+6,y+4,6,'#f2f2f2','#b9b9b9');brick(x+12,y+4,3,'#e53935','#a91f1f');brick(x+5,y+2,4,'#3d8bff','#1f5cc4');
  R('#19b36b',x+11,y,2,4);R('#0d7a47',x+12,y+1,1,3);R('#e53935',x+1,y+3,1,1);R('#e53935',x+2,y+2,1,2);R('#ffd23f',x+14,y+2,1,1);R('#ffd23f',x+15,y+3,1,1)};
 const TYPES={
+ broom:{name:'a broom',w:8,h:16,draw:(x,y)=>{R('#a0703f',x+4,y,1,10);R('#c8955a',x+4,y,1,1);R('#c62828',x+3,y+9,3,1);
+  [4,5,6,7,8,8].forEach((w,i)=>{R('#d9b45a',x+Math.floor((8-w)/2),y+10+i,w,1)});for(let i=1;i<8;i+=2)R('#b8913c',x+i,y+12,1,3);R('#c9a24a',x,y+15,8,1)}},
+ mop:{name:'a mop and bucket',w:12,h:15,draw:(x,y)=>{for(let i=0;i<9;i++)R('#4f6f96',x+1+Math.round(i*0.55),y+i,1,1);
+  R('#8a8f96',x+2,y+7,3,1);R('#f2efe8',x+5,y+5,5,4);R('#cfcbc2',x+6,y+6,1,3);R('#cfcbc2',x+8,y+5,1,4);
+  R('#ffd23f',x+2,y+8,9,6);R('#fff0a0',x+2,y+8,9,1);R('#8fb3c9',x+3,y+9,7,1);R('#d4a106',x+2,y+13,9,1);R('#2b2b2b',x+3,y+14,2,1);R('#2b2b2b',x+8,y+14,2,1)}},
+ dishes:{name:'a stack of dirty dishes',w:14,h:10,draw:(x,y)=>{
+  for(let i=0;i<4;i++){const py=y+9-i*2,px=x+(i%2);R('#c9ccd1',px,py,13,1);R('#f4f4f2',px+1,py-1,11,1)}
+  R('#8d6e4a',x+3,y+2,2,1);R('#c0504d',x+8,y+4,2,1);R('#e0a43a',x+5,y+6,1,1);R('#7fa35a',x+10,y+8,1,1);
+  R('#3d8bff',x+4,y-0,4,3);R('#1f5cc4',x+8,y+1,1,1);R('#8d6e4a',x+5,y,2,1);R('#c9ccd1',x+11,y-1,1,4);R('#c9ccd1',x+10,y-1,1,1);R('#c9ccd1',x+12,y-1,1,1)}},
  legos:{name:'a pile of Legos',w:16,h:8,draw:(x,y)=>pile(x,y)},
  legosSmall:{name:'some poky Legos',w:10,h:5,draw:(x,y)=>{brick(x,y+3,4,'#e53935','#a91f1f');brick(x+4,y+3,6,'#ffd23f','#c9a000');brick(x+2,y+1,4,'#3d8bff','#1f5cc4');R('#19b36b',x+7,y,1,1);R('#19b36b',x+8,y+1,1,1)}},
  dj:{name:'a DJ board',w:18,h:9,draw:(x,y,o)=>{const f=Math.floor(o.spin)%2,g=Math.floor(t*6)%3;
@@ -316,7 +325,7 @@ const TYPES={
   if(up){R('#b0b4c4',x+4,y,4,3);R('#b0b4c4',x+5,y-1,2,1)}else{R('#b0b4c4',x+4,y+6,4,2)}}},
  frisbee:{w:10,h:4,air:1,name:'a frisbee',vx:15,draw:(x,y)=>{const w=Math.floor(t*10)%2;R('#a259ff',x+1,y+w,8,1);R('#7a2fe0',x,y+1+w,10,2);R('#ffd23f',x+3,y+1+w,4,1)}},
  plane:{w:12,h:6,air:1,name:'a paper airplane',vx:10,draw:(x,y)=>{R('#fff',x,y+2,12,1);R('#fff',x+2,y+1,8,1);R('#fff',x+4,y,4,1);R('#d0d7e6',x+1,y+3,9,1);R('#d0d7e6',x+4,y+4,4,1)}}};
-const spawn=()=>{let pool=['legos','legos','legosSmall','ball','ball','dj','dj'];if(score>150)pool.push('pigeon','frisbee','plane','pigeon');
+const spawn=()=>{let pool=['legos','legosSmall','ball','dj','broom','mop','dishes','dishes'];if(score>150)pool.push('pigeon','frisbee','plane','pigeon');
  const k=pool[Math.floor(Math.random()*pool.length)],T=TYPES[k];let lift=0;
  if(T.air)lift=Math.random()<.75?15:28+Math.floor(Math.random()*8);
  obs.push({k,x:W+4,y:GY-T.h-lift,w:T.w,h:T.h,spin:0,lift,fresh:false})};
